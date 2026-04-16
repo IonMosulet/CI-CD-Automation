@@ -1,10 +1,11 @@
 package org.example;
 
+import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-class CalculatorTest {
+class CalculatorTest<String> {
 
     Calculator calc = new Calculator();
 
@@ -19,7 +20,18 @@ class CalculatorTest {
     }
 
     @Test
+    void testMultiplication() {
+        assertEquals(4, calc.multiply(2,2));
+    }
+
+
+    @Test
+    void testSubtraction() {
+        assertEquals(3,calc.subtract(6,3));
+    }
+
+    @Test
     void testDivisionByZero() {
-        assertThrows(ArithmeticException.class, () -> calc.divide(10, 0));
+        Assertions.assertThrows(ArithmeticException.class, () -> calc.divide(10, 0));
     }
 }
